@@ -1,14 +1,61 @@
-# Swiggy restaurant catalog decision pack
+# Swiggy Restaurant Catalog Decision Pack
 
-**Start with Biryani. Test South Indian and Mughlai on a smaller scale.** North Indian leads monthly volume, but Biryani leads orders per listing and remains in the top three under every weighting.
+*BITSoM · Business Analytics with Gen & Agentic AI · Synthetic case study*
 
-This is a synthetic BITSoM case. It describes one month across eight Tier-1 cities. No result describes real Swiggy operations.
+**Where should Swiggy add restaurants next?** North Indian leads with 97,609 monthly orders across 192 listings. Biryani has just 116 listings, yet each averages 590.3534 orders against 508.3802 for North Indian. That difference changes which cuisine looks most promising for expansion.
 
-## Read the decision
+> **Recommendation**  
+> Start with a Mid-tier Biryani pilot. Test South Indian and Mughlai on a smaller scale. Compare total orders in pilot areas with matched areas to see whether new restaurants attract additional orders or take them from existing partners.
 
-Start with docs/executive_memo.md. For the decision criteria and trade-offs, see docs/part_c_findings.md. The tests and the chart tables are in docs/part_b_findings.md and docs/chart_spec.md. The definitions and controls are in docs/data_dictionary.md and docs/kpi_tree.md.
+| Tier-1 cities | Restaurant listings | Cuisines | Monthly orders |
+|:---:|:---:|:---:|:---:|
+| **8** | **1,257** | **12** | **480,255** |
 
-The agent folder contains the specification, grounding pack, two signed-out ChatGPT browser transcripts and a verification log. Treat the baseline as unverified model output. Only the files under outputs/ supply evidence for the decision.
+The data covers one simulated month. These findings describe the case only and cannot establish how real Swiggy customers would respond.
+
+## Why these three cuisines?
+
+The investment score rewards orders per listing and customer ratings while giving less weight to cuisines with many existing restaurants. Each metric is standardized across the 12 cuisines so the units are comparable.
+
+`Score = 0.50 × z(orders per listing) + 0.30 × z(mean rating) − 0.20 × z(listing count)`
+
+| Rank | Cuisine | Orders per listing | Mean rating | Score | When it stays in the top three |
+|---:|---|---:|---:|---:|---|
+| 1 | **Biryani** | 590.3534 | 4.1004 | **0.8050** | All four weight sets |
+| 2 | **South Indian** | 442.5410 | 4.1838 | **0.3730** | Base and demand |
+| 3 | **Mughlai** | 332.2267 | 4.2032 | **0.2326** | Base and headroom |
+
+**How much do priorities matter?** Biryani stays in the top three even when quality takes priority. Under that weighting, Desserts moves into first place. The rankings show how the decision changes with management priorities. They cannot predict a pilot’s probability of success.
+
+## What the order data shows
+
+- **Price tier.** Mid restaurants averaged 433.1409 monthly orders per listing versus 325.3695 for Premium. A one-sided Welch test supports the difference at the 5% significance level. City mix could explain part of the gap.
+- **Cuisine and price together.** Mid-tier Biryani led the 26 groups with at least 10 listings, averaging 627.2469 orders across 81 restaurants.
+- **A close comparison.** The Pizza versus Mughlai test found insufficient evidence that Pizza receives fewer orders (`p = 0.4979`). Equality remains unproven.
+
+## Explore the project
+
+| To understand… | Start here | Supporting files |
+|---|---|---|
+| The decision and proposed pilot | `docs/executive_memo.md` | `docs/chart_spec.md` |
+| A · Data quality and KPIs | `docs/kpi_tree.md` | `docs/data_dictionary.md`, `outputs/part_a_results.txt` |
+| B · Order patterns and statistical tests | `docs/part_b_findings.md` | `outputs/part_b_results.txt` and the three Part B CSV tables |
+| C · Scoring and sensitivity | `docs/part_c_findings.md` | `outputs/part_c_scores.csv`, `outputs/part_c_results.txt` |
+| D · AI recommendations and fact-checking | `agent/verification_log.md` | `agent/baseline_run.md`, `agent/run_1.md` |
+
+## Try the Catalog Adviser
+
+The adviser runs in a regular chat using the project’s verified figures. No API key or deployment is needed.
+
+1. Open a fresh chat in a free assistant. Paste the contents of `agent/agent_spec.md` followed by `agent/grounding_pack.md` in **one message**.
+2. After the assistant replies **Ready**, ask the question below.
+3. Check its scores and stability claims against `outputs/part_c_results.txt`.
+
+> Which three cuisines should Swiggy's category team invest in next, and how sure are we?
+
+The baseline response recommended cuisines outside the dataset. With the grounding pack, the assistant reproduced the shortlist but added confidence labels the scoring method never defined. The verification log explains which claims a reviewer should keep.
+
+---
 
 ## Reproduce from the repository root
 
@@ -32,7 +79,8 @@ sum of monthly_orders = 538485
 sum of price_for_two = 800700
 ```
 
-### Cleaning decisions in execution order
+<details>
+<summary><strong>How the data was cleaned · seven rules in execution order</strong></summary>
 
 1. Keep the first exact copy in file order so duplicated listings cannot inflate demand.
 2. Count defects after deduplication and before repair so repeated copies and later corrections cannot distort the audit.
@@ -41,6 +89,8 @@ sum of price_for_two = 800700
 5. Compute the all-city nonblank rating mean after those repairs (4.0911 displayed) and fill blanks with its full value to retain real order records while preserving that mean.
 6. Restrict the decision to the eight specified cities after imputation so the catalog plan covers only its target markets.
 7. Assign Budget below INR 300, Mid from INR 300 to below INR 600, Premium from INR 600 to below INR 1000 and Luxe from INR 1000 upward so every corrected price maps to one comparable band.
+
+</details>
 
 ### AI assistance
 
