@@ -33,6 +33,22 @@ The investment score rewards orders per listing and customer ratings while givin
 - **Cuisine and price together.** Mid-tier Biryani led the 26 groups with at least 10 listings, averaging 627.2469 orders across 81 restaurants.
 - **A close comparison.** The Pizza versus Mughlai test found insufficient evidence that Pizza receives fewer orders (`p = 0.4979`). Equality remains unproven.
 
+## Tools and libraries used
+
+| Tool / library | Version | Role in the project |
+|---|---|---|
+| Python | 3.12.16 | Runs the data generator and the end-to-end analytical pipeline. |
+| pandas | 2.2.3 | Data cleaning, missing-value handling, grouping, aggregations and cuisine rankings. |
+| NumPy | 2.3.5 | Numerical calculations, sample variances and Welch test statistics. |
+| SciPy | 1.17.0 | Student's t-distribution probabilities for one-sided hypothesis tests. |
+| Python standard library | Built-in | `csv`, `random`, `os` and `pathlib` support reproducible data generation and file handling. |
+| ChatGPT | Free, signed-out chat | Baseline and grounded Catalog Adviser experiments in Part D. |
+| OpenAI Codex | AI-assisted development | Code drafting, analytical execution, documentation and reproducibility checks. |
+| Git & GitHub | Version control | Tracks source code, documentation and reproducible analysis outputs. |
+| Markdown | Documentation | Presents the decision pack, chart specifications, agent instructions and executive memo. |
+
+The Python dependencies are pinned in [requirements.txt](requirements.txt). The adviser is prompt-based and requires no paid API, external database or deployment.
+
 ## Explore the project
 
 | To understand… | Start here | Supporting files |
